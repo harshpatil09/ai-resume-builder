@@ -1,0 +1,45 @@
+
+{
+    "skills": {
+    "Programming Languages": [
+      "Python"
+    ],
+    "Generative AI": [
+      "RAG",
+      "Embedding Models",
+      "Vector Search",
+      "LLM Integration",
+      "LangChain"
+    ],
+    "Frameworks": [
+      "Flask",
+      "FastAPI",
+      "React"
+    ],
+    "Databases": [
+      "MongoDB",
+      "MySQL",
+      "VectorDB"
+    ],
+    "Tools and Platforms": [
+      "Git",
+      "Github",
+      "Postman",
+      "LangFlow"
+    ],
+    "AI Suggested": [
+      "AWS",
+      "Private LLM deployment",
+      "Data Security",
+      "Audit Logging",
+      "Cloud (AWS/Azure)",
+      "CrewAI",
+      "LLM APIs",
+      "Vector DB",
+      "Role-Based Access Control",
+      "Private LLM Deployment",
+      "Prompt Engineering",
+      "PDF Parsing"
+    ]
+  }
+}

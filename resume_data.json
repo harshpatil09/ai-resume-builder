@@ -1,0 +1,89 @@
+{
+  "name": "Harsh Patil",
+  "email": "harshdpatil09@gmail.com",
+  "phone": "+91 7057057960",
+  "location": "Mumbai, India",
+  "linkedin": "https://www.linkedin.com/in/harsh--patil/",
+  "github": "https://github.com/harshpatil09",
+  "summary": "Software Engineer with 1+ year of experience building enterprise applications and AI-enabled solutions. Hands-on experience with Retrieval-Augmented Generation (RAG), LLM integrations, Python, Angular, React, and Flask. Passionate about leveraging AI technologies to develop scalable and efficient business solutions.",
+  "skills": [
+    "Python",
+    "Networking",
+    "data security",
+    "Finance",
+    "SOC",
+    "Scheduling",
+    "private cloud",
+    "Open source",
+    "Auditing"
+  ],
+  "experience": [
+    {
+      "company": "Yotta Data Services Pvt. Ltd.",
+      "role": "Software Engineer",
+      "location": "Mumbai, India",
+      "period": "Sept 2025 -- Present",
+      "description": "Contributing to the enhancement of enterprise solutions including Monitoring Portal MyPortal and Business Collaboration YCIC/YCAC applications. Working across web, mobile, and AI-enabled solutions supporting internal business operations, infrastructure monitoring, and intelligent data processing workflows.",
+      "bullets": [
+        "Developed and maintained application modules using React Native, Angular, Python, Flask, REST APIs, and MySQL."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Competitor Pricing Dashboard",
+      "technologies": [
+        "Python",
+        "MongoDB",
+        "OpenAI API",
+        "Groq API",
+        "Grafana",
+        "GitHub Actions"
+      ],
+      "description": "Developed an automated solution for monitoring and analyzing competitor product pricing data using large-scale web scraping pipelines. Integrated OpenAI LLM and Groq APIs to transform unstructured pricing information into structured datasets, maintained historical records in MongoDB, and visualized pricing trends through Grafana dashboards. Automated weekly data collection and processing workflows using GitHub Actions."
+    },
+    {
+      "title": "Internal Infra Backup Monitoring",
+      "technologies": [
+        "Angular",
+        "Flask",
+        "Angular Material"
+      ],
+      "description": "Developed a centralized backup monitoring dashboard by integrating backup job data from Commvault, eliminating the need to manually monitor multiple servers. Implemented RBAC-based access control, heatmap visualizations, advanced filtering, and universal search capabilities to provide team-specific visibility of backup job status."
+    },
+    {
+      "title": "YCIC / Yotta Hive Application",
+      "technologies": [
+        "React Native",
+        "React",
+        "REST APIs",
+        "MySQL"
+      ],
+      "description": "Contributing to the ongoing development and enhancement of the YCIC mobile application and administration portal. Working across application modules, API integrations, feature improvements, and operational workflows supporting community engagement and platform administration."
+    }
+  ],
+  "publications": [
+    {
+      "title": "Patient History Centralization",
+      "journal": "International Journal of Novel Research and Development (IJNRD)",
+      "year": 2024
+    },
+    {
+      "title": "EduQuest: E-Learning Platform",
+      "journal": "International Journal of Scientific Research in Engineering and Management (IJSREM)",
+      "year": 2025
+    }
+  ],
+  "leadership": [
+    "Head Coordinator, Coding Club",
+    "Leading the YCAC & YCIC Application Work"
+  ],
+  "education": [
+    {
+      "institution": "D. Y. Patil College of Engineering & Technology",
+      "degree": "B.Tech, Computer Science and Engineering",
+      "period": "2021 -- 2025",
+      "grade": "CGPA: 8.6/10"
+    }
+  ]
+}

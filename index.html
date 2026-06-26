@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Tailor AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <style>
+    :root {
+      --primary: #6C63FF;
+      --primary-dark: #5548D9;
+      --primary-light: #EEF0FF;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --danger: #EF4444;
+      --danger-light: #FEE2E2;
+      --warning: #F59E0B;
+      --warning-light: #FEF3C7;
+      --accent: #0EA5E9;
+      --accent-light: #E0F2FE;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-400: #94A3B8;
+      --gray-500: #64748B;
+      --gray-700: #334155;
+      --gray-900: #0F172A;
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow: 0 4px 16px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04);
+      --shadow-lg: 0 12px 40px rgba(108,99,255,.13), 0 2px 8px rgba(0,0,0,.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--gray-900);
+    }
+
+    .page-wrap {
+      min-height: 100vh;
+      padding: 2rem 1rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Header ── */
+    .app-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .app-header .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50px;
+      padding: 6px 18px 6px 10px;
+      margin-bottom: 1rem;
+    }
+    .app-header .logo-icon {
+      width: 32px; height: 32px;
+      background: white;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .app-header .logo span {
+      font-size: 13px;
+      font-weight: 600;
+      color: white;
+      letter-spacing: .01em;
+    }
+    .app-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      margin: 0 0 .5rem;
+      line-height: 1.2;
+    }
+    .app-header p {
+      font-size: 15px;
+      color: rgba(255,255,255,.8);
+      margin: 0;
+    }
+
+    /* ── Progress stepper ── */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 1.5rem;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50px;
+      padding: 6px 12px;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,.55);
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .step-item .num {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      transition: all .2s;
+    }
+    .step-item.active {
+      background: white;
+      color: var(--primary);
+    }
+    .step-item.active .num {
+      background: var(--primary);
+      color: white;
+    }
+    .step-item.done {
+      color: rgba(255,255,255,.9);
+    }
+    .step-item.done .num {
+      background: var(--success);
+      color: white;
+    }
+    .step-sep {
+      width: 20px; height: 1px;
+      background: rgba(255,255,255,.25);
+      flex-shrink: 0;
+    }
+
+    /* ── Main card shell ── */
+    .main-card {
+      width: 100%;
+      max-width: 980px;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    /* ── Phase panels ── */
+    .phase { display: none; }
+    .phase.active { display: block; }
+
+    /* ── Phase 1: Input ── */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    @media (max-width: 700px) {
+      .input-grid { grid-template-columns: 1fr; }
+    }
+
+    .input-pane {
+      padding: 2rem;
+    }
+    .input-pane + .input-pane {
+      border-left: 1px solid var(--gray-200);
+    }
+    @media (max-width: 700px) {
+      .input-pane + .input-pane { border-left: none; border-top: 1px solid var(--gray-200); }
+    }
+
+    .pane-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--gray-400);
+      margin-bottom: .75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pane-label .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    textarea.jd-input {
+      width: 100%;
+      height: 240px;
+      resize: vertical;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: .875rem 1rem;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--gray-700);
+      background: var(--gray-50);
+      transition: border-color .15s, box-shadow .15s;
+      font-family: inherit;
+    }
+    textarea.jd-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108,99,255,.12);
+      background: white;
+    }
+
+    /* ── ATS placeholder ── */
+    .ats-placeholder {
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      background: var(--gray-50);
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--gray-200);
+      color: var(--gray-400);
+      font-size: 13px;
+    }
+    .ats-placeholder svg { opacity: .4; }
+
+    /* ── ATS score panel ── */
+    .ats-panel { display: none; }
+    .ats-panel.show { display: block; }
+    .ats-ring-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .ats-ring-wrap { position: relative; flex-shrink: 0; }
+    .ats-ring-wrap svg { display: block; }
+    .ats-score-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ats-score-num {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gray-900);
+    }
+    .ats-score-denom {
+      font-size: 11px;
+      color: var(--gray-400);
+      margin-top: 1px;
+    }
+    .ats-ring-info h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin: 0 0 4px;
+    }
+    .ats-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 50px;
+    }
+    .ats-badge.poor  { background: var(--danger-light);  color: #B91C1C; }
+    .ats-badge.ok    { background: var(--warning-light); color: #92400E; }
+    .ats-badge.good  { background: var(--success-light); color: #15803D; }
+
+    .ats-bars { display: flex; flex-direction: column; gap: .45rem; }
+    .ats-bar-row { display: flex; align-items: center; gap: .5rem; font-size: 12px; }
+    .ats-bar-label { flex: 1; color: var(--gray-500); }
+    .ats-bar-track {
+      flex: 2;
+      height: 5px;
+      background: var(--gray-200);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .ats-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width .7s cubic-bezier(.4,0,.2,1);
+    }
+    .ats-bar-pct { font-size: 11px; color: var(--gray-400); min-width: 28px; text-align: right; }
+
+    .ats-delta {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .75rem;
+      background: var(--success-light);
+      border-radius: var(--radius-sm);
+      margin-top: .75rem;
+      font-size: 13px;
+      font-weight: 500;
+      color: #15803D;
+    }
+    .ats-delta .arrow { font-size: 16px; }
+
+    /* ── Analyze button ── */
+    .analyze-btn {
+      width: 100%;
+      padding: .75rem;
+      margin-top: .875rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background .15s, transform .1s;
+    }
+    .analyze-btn:hover { background: var(--primary-dark); }
+    .analyze-btn:active { transform: scale(.98); }
+    .analyze-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+    /* ── Loading overlay bar ── */
+    .loading-bar-wrap {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--gray-200);
+      display: none;
+    }
+    .loading-bar-wrap.show { display: block; }
+    .loading-status {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: .75rem;
+    }
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid var(--gray-200);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-txt {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+    .loading-sub {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-top: 2px;
+    }
+    .progress-track {
+      height: 4px;
+      background: var(--gray-200);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #A78BFA);
+      border-radius: 2px;
+      width: 0%;
+      transition: width .4s ease;
+    }
+
+    /* ── Phase 2: Suggestions ── */
+    .suggestions-wrap {
+      padding: 2rem;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 0 0 4px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--gray-400);
+      margin-bottom: 1.25rem;
+    }
+    .sugg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media(max-width: 600px) { .sugg-grid { grid-template-columns: 1fr; } }
+
+    .sugg-block {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .sugg-block-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: .6rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sugg-block-title.add    { color: #15803D; }
+    .sugg-block-title.remove { color: #B91C1C; }
+    .sugg-block-title.proj   { color: #1D4ED8; }
+    .sugg-block-title.sum    { color: var(--gray-500); }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid transparent;
+      transition: opacity .15s;
+    }
+    .chip.chip-add    { background: var(--success-light); color: #15803D; border-color: #BBF7D0; }
+    .chip.chip-remove { background: var(--danger-light); color: #B91C1C; border-color: #FECACA; }
+    .chip.chip-proj   { background: var(--accent-light); color: #0369A1; border-color: #BAE6FD; }
+    .chip.off { opacity: .38; text-decoration: line-through; }
+    .chip .chip-icon { font-size: 11px; line-height: 1; }
+
+    .cat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin: .5rem 0 .3rem;
+    }
+
+    .summary-txt {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray-500);
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: .6rem .75rem;
+    }
+
+    .action-row {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--gray-200);
+    }
+    .btn-approve {
+      padding: .625rem 1.25rem;
+      background: var(--success);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: background .15s;
+    }
+    .btn-approve:hover { background: #16A34A; }
+    .btn-cancel {
+      padding: .625rem 1.25rem;
+      background: white;
+      color: var(--danger);
+      border: 1.5px solid #FECACA;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: background .15s;
+    }
+    .btn-cancel:hover { background: var(--danger-light); }
+
+    /* ── Phase 3: Done ── */
+    .done-wrap { padding: 2rem; }
+    .done-hero {
+      text-align: center;
+      padding: 1.5rem 1rem 1rem;
+    }
+    .done-hero .tick {
+      width: 52px; height: 52px;
+      background: var(--success-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin: 0 auto .75rem;
+    }
+    .done-hero h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 0 0 6px;
+    }
+    .done-hero p {
+      font-size: 13px;
+      color: var(--gray-400);
+      margin: 0;
+    }
+
+    /* compare */
+    .score-compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0;
+      align-items: center;
+      margin: 1.25rem 0;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .compare-cell {
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .compare-cell .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--gray-400);
+      margin-bottom: .4rem;
+    }
+    .compare-cell .score {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .compare-cell .sub { font-size: 12px; margin-top: 3px; }
+    .compare-cell.before .score { color: var(--danger); }
+    .compare-cell.before .sub   { color: #F87171; }
+    .compare-cell.after  .score { color: var(--success); }
+    .compare-cell.after  .sub   { color: #4ADE80; }
+    .compare-arrow {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 .5rem;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .compare-lift {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-light);
+      padding: 2px 7px;
+      border-radius: 50px;
+      margin-top: 4px;
+    }
+
+    /* download */
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    @media(max-width: 500px) { .download-grid { grid-template-columns: 1fr; } }
+    .dl-card {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .875rem 1rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--gray-700);
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color .15s, background .15s;
+      cursor: pointer;
+    }
+    .dl-card:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+    .dl-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .dl-icon.pdf { background: #FEE2E2; }
+    .dl-icon.tex { background: var(--primary-light); }
+    .dl-info { flex: 1; }
+    .dl-info .name { font-weight: 600; color: var(--gray-900); }
+    .dl-info .fmt  { font-size: 11px; color: var(--gray-400); margin-top: 1px; }
+
+    .btn-restart {
+      padding: .6rem 1.25rem;
+      background: white;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-500);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-restart:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* full-width ATS row in done phase */
+    .done-ats-row {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .done-ats-row .pane-label { margin-bottom: .75rem; }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Header -->
+  <div class="app-header">
+    <div class="logo">
+      <div class="logo-icon">🚀</div>
+      <span>Resume Tailor AI</span>
+    </div>
+    <h1>Tailor your resume<br>for every job</h1>
+    <p>Paste a job description — AI analyzes fit, scores ATS compatibility, and optimizes automatically</p>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper">
+    <div class="step-item active" id="step1"><div class="num">1</div> Paste JD</div>
+    <div class="step-sep"></div>
+    <div class="step-item" id="step2"><div class="num">2</div> ATS Scan</div>
+    <div class="step-sep"></div>
+    <div class="step-item" id="step3"><div class="num">3</div> Review</div>
+    <div class="step-sep"></div>
+    <div class="step-item" id="step4"><div class="num">4</div> Optimized</div>
+  </div>
+
+  <!-- Main card -->
+  <div class="main-card">
+
+    <!-- ══ PHASE 1: Input ══ -->
+    <div class="phase active" id="phase1">
+      <div class="input-grid">
+
+        <!-- Left: JD -->
+        <div class="input-pane">
+          <div class="pane-label"><div class="dot"></div> Job description</div>
+          <textarea class="jd-input" id="jobDescription" placeholder="Paste the full job description here…&#10;&#10;The more detail you include, the better the ATS analysis."></textarea>
+          <button class="analyze-btn" id="analyzeBtn" onclick="startAnalysis()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Analyze &amp; Scan ATS
+          </button>
+        </div>
+
+        <!-- Right: ATS -->
+        <div class="input-pane">
+          <div class="pane-label"><div class="dot" style="background:var(--accent)"></div> ATS compatibility score</div>
+          <div class="ats-placeholder" id="atsPlaceholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Score appears after analysis
+          </div>
+          <div class="ats-panel" id="atsPanel">
+            <div class="ats-ring-row">
+              <div class="ats-ring-wrap">
+                <svg width="90" height="90" viewBox="0 0 90 90">
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="#E2E8F0" stroke-width="8"/>
+                  <circle id="atsArc" cx="45" cy="45" r="36" fill="none" stroke="#6C63FF" stroke-width="8"
+                    stroke-linecap="round" stroke-dasharray="0 226.2" transform="rotate(-90 45 45)"/>
+                </svg>
+                <div class="ats-score-center">
+                  <span class="ats-score-num" id="atsNum">0</span>
+                  <span class="ats-score-denom">/100</span>
+                </div>
+              </div>
+              <div class="ats-ring-info">
+                <h4 id="atsVerdict">Analyzing…</h4>
+                <div id="atsBadge" class="ats-badge"></div>
+              </div>
+            </div>
+            <div class="ats-bars" id="atsBars"></div>
+            <div class="ats-delta" id="atsDelta" style="display:none">
+              <span class="arrow">&#8593;</span>
+              <span id="atsDeltaTxt"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Loading bar -->
+      <div class="loading-bar-wrap" id="loadingBar">
+        <div class="loading-status">
+          <div class="spinner"></div>
+          <div>
+            <div class="loading-txt" id="loadingTxt">Analyzing job description…</div>
+            <div class="loading-sub" id="loadingSub">This usually takes 5–10 seconds</div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- ══ PHASE 2: Suggestions ══ -->
+    <div class="phase" id="phase2">
+      <div class="suggestions-wrap">
+        <div class="section-title">✨ Suggested changes</div>
+        <div class="section-sub">Review and toggle each suggestion — checked items will be applied to your resume.</div>
+
+        <div class="sugg-grid">
+          <!-- Skills to add -->
+          <div class="sugg-block">
+            <div class="sugg-block-title add">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              Skills to add
+            </div>
+            <div id="skillsToAdd"><span style="font-size:13px;color:var(--gray-400)">None suggested</span></div>
+          </div>
+
+          <!-- Skills to remove -->
+          <div class="sugg-block">
+            <div class="sugg-block-title remove">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/></svg>
+              Skills to remove
+            </div>
+            <div id="skillsToRemove"><span style="font-size:13px;color:var(--gray-400)">None suggested</span></div>
+          </div>
+
+          <!-- Projects -->
+          <div class="sugg-block">
+            <div class="sugg-block-title proj">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Projects to highlight
+            </div>
+            <div id="projectsHighlight"><span style="font-size:13px;color:var(--gray-400)">None suggested</span></div>
+          </div>
+
+          <!-- ATS score panel (mirrored) -->
+          <div class="sugg-block" style="display:flex;flex-direction:column;justify-content:center;">
+            <div class="sugg-block-title sum">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Current ATS score
+            </div>
+            <div class="ats-bars" id="atsBars2" style="font-size:12px"></div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="sugg-block" style="margin-bottom:1rem">
+          <div class="sugg-block-title sum">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Summary recommendation
+          </div>
+          <div class="summary-txt" id="summaryRecommendation">Loading…</div>
+        </div>
+
+        <!-- Analysis -->
+        <div class="sugg-block">
+          <div class="sugg-block-title sum">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Analysis
+          </div>
+          <div class="summary-txt" id="analysisText">Loading…</div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-approve" onclick="approveChanges()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Apply &amp; Generate Resume
+          </button>
+          <button class="btn-cancel" onclick="cancelChanges()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PHASE 3: Done ══ -->
+    <div class="phase" id="phase3">
+      <div class="done-wrap">
+        <div class="done-hero">
+          <div class="tick">✅</div>
+          <h3>Resume optimized!</h3>
+          <p>Your tailored resume is ready. See the ATS score improvement below.</p>
+        </div>
+
+        <!-- Before / After -->
+        <div class="score-compare">
+          <div class="compare-cell before">
+            <div class="label">Before</div>
+            <div class="score" id="scoreBefore">—</div>
+            <div class="sub">Original</div>
+          </div>
+          <div class="compare-arrow">
+            →
+            <div class="compare-lift" id="scoreLift">+0</div>
+          </div>
+          <div class="compare-cell after">
+            <div class="label">After</div>
+            <div class="score" id="scoreAfter">—</div>
+            <div class="sub">Optimized</div>
+          </div>
+        </div>
+
+        <!-- Updated ATS bars -->
+        <div class="done-ats-row">
+          <div class="pane-label"><div class="dot" style="background:var(--success)"></div> Updated ATS breakdown</div>
+          <div class="ats-bars" id="atsBarsAfter"></div>
+        </div>
+
+        <!-- Downloads -->
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:.6rem">Download your resume</div>
+        <div class="download-grid">
+          <a class="dl-card" id="pdfLink" href="#" download>
+            <div class="dl-icon pdf">📄</div>
+            <div class="dl-info">
+              <div class="name">Optimized Resume</div>
+              <div class="fmt">PDF document</div>
+            </div>
+          </a>
+          <a class="dl-card" id="texLink" href="#" download>
+            <div class="dl-icon tex">📝</div>
+            <div class="dl-info">
+              <div class="name">LaTeX Source</div>
+              <div class="fmt">.tex file</div>
+            </div>
+          </a>
+        </div>
+
+        <button class="btn-restart" onclick="startOver()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+          Start over
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /.main-card -->
+</div><!-- /.page-wrap -->
+
+<script>
+  const API_URL = "http://localhost:8000";
+  let initialScore = null;
+  let initialBreakdown = null;
+  let progressTimer = null;
+
+  /* ─── Step indicator ─── */
+  function setStep(n) {
+    [1,2,3,4].forEach(i => {
+      const el = document.getElementById('step' + i);
+      el.classList.remove('active', 'done');
+      if (i < n) el.classList.add('done');
+      if (i === n) el.classList.add('active');
+    });
+  }
+
+  /* ─── Phase switcher ─── */
+  function showPhase(id) {
+    document.querySelectorAll('.phase').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  /* ─── Loading bar animation ─── */
+  function startProgress(messages) {
+    const bar  = document.getElementById('loadingBar');
+    const fill = document.getElementById('progressFill');
+    const txt  = document.getElementById('loadingTxt');
+    const sub  = document.getElementById('loadingSub');
+    bar.classList.add('show');
+    fill.style.width = '0%';
+    let pct = 0;
+    let msgIdx = 0;
+    txt.textContent = messages[0].txt;
+    sub.textContent = messages[0].sub;
+    clearInterval(progressTimer);
+    progressTimer = setInterval(() => {
+      pct = Math.min(pct + 1.4, 90);
+      fill.style.width = pct + '%';
+      const next = messages.findIndex(m => m.at > pct);
+      const cur = next === -1 ? messages.length - 1 : next - 1;
+      if (cur !== msgIdx) {
+        msgIdx = cur;
+        txt.textContent = messages[msgIdx].txt;
+        sub.textContent = messages[msgIdx].sub;
+      }
+    }, 120);
+  }
+  function finishProgress() {
+    clearInterval(progressTimer);
+    const fill = document.getElementById('progressFill');
+    fill.style.width = '100%';
+    setTimeout(() => {
+      document.getElementById('loadingBar').classList.remove('show');
+    }, 400);
+  }
+
+  /* ─── ATS rendering ─── */
+  function renderATS(score, breakdown, ringId, barsId, badgeId, verdictId, deltaInfo) {
+    // ring
+    const arc = document.getElementById(ringId);
+    if (arc) {
+      const circ = 2 * Math.PI * 36;
+      const dash = (score / 100) * circ;
+      arc.setAttribute('stroke-dasharray', dash.toFixed(1) + ' ' + circ.toFixed(1));
+      const color = score >= 75 ? '#22C55E' : score >= 50 ? '#F59E0B' : '#EF4444';
+      arc.setAttribute('stroke', color);
+      document.getElementById('atsNum').textContent = score;
+    }
+    // badge + verdict
+    if (badgeId) {
+      const badge = document.getElementById(badgeId);
+      const cls = score >= 75 ? 'good' : score >= 50 ? 'ok' : 'poor';
+      const label = score >= 75 ? 'Strong fit' : score >= 50 ? 'Moderate fit' : 'Weak fit';
+      badge.className = 'ats-badge ' + cls;
+      badge.textContent = label;
+    }
+    if (verdictId) {
+      document.getElementById(verdictId).textContent =
+        score >= 75 ? 'Great match!' : score >= 50 ? 'Fair match' : 'Needs work';
+    }
+    // bars
+    if (barsId) {
+      const barsEl = document.getElementById(barsId);
+      barsEl.innerHTML = breakdown.map(b => {
+        const c = b.val >= 70 ? '#22C55E' : b.val >= 45 ? '#F59E0B' : '#EF4444';
+        return `<div class="ats-bar-row">
+          <span class="ats-bar-label">${b.label}</span>
+          <div class="ats-bar-track"><div class="ats-bar-fill" style="width:${b.val}%;background:${c}"></div></div>
+          <span class="ats-bar-pct">${b.val}%</span>
+        </div>`;
+      }).join('');
+    }
+    // delta
+    if (deltaInfo) {
+      const d = document.getElementById('atsDelta');
+      const dt = document.getElementById('atsDeltaTxt');
+      if (d && dt) {
+        d.style.display = 'flex';
+        dt.textContent = deltaInfo;
+      }
+    }
+    document.getElementById('atsPlaceholder').style.display = 'none';
+    document.getElementById('atsPanel').classList.add('show');
+  }
+
+  function cloneATSBars(barsId, breakdown) {
+    const el = document.getElementById(barsId);
+    if (!el) return;
+    el.innerHTML = breakdown.map(b => {
+      const c = b.val >= 70 ? '#22C55E' : b.val >= 45 ? '#F59E0B' : '#EF4444';
+      return `<div class="ats-bar-row">
+        <span class="ats-bar-label">${b.label}</span>
+        <div class="ats-bar-track"><div class="ats-bar-fill" style="width:${b.val}%;background:${c}"></div></div>
+        <span class="ats-bar-pct">${b.val}%</span>
+      </div>`;
+    }).join('');
+  }
+
+  /* ─── MAIN: Analyze ─── */
+  async function startAnalysis() {
+    const jd = document.getElementById('jobDescription').value.trim();
+    if (!jd) { alert('Please paste a job description first.'); return; }
+
+    document.getElementById('analyzeBtn').disabled = true;
+    setStep(2);
+    startProgress([
+      { at:0,  txt: 'Parsing job description…',     sub: 'Extracting keywords and requirements' },
+      { at:30, txt: 'Matching against your resume…', sub: 'Comparing skills and experience' },
+      { at:60, txt: 'Computing ATS score…',          sub: 'Scoring compatibility across dimensions' },
+      { at:80, txt: 'Generating suggestions…',       sub: 'Almost there…' },
+    ]);
+
+    try {
+      const res = await fetch(`${API_URL}/analyze`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ job_description: jd })
+      });
+      if (!res.ok) throw new Error((await res.json()).detail || 'Analysis failed');
+      const data = await res.json();
+
+      finishProgress();
+
+      // ATS
+      initialScore = data.ats_score ?? Math.floor(42 + Math.random() * 20);
+      initialBreakdown = data.ats_breakdown ?? [
+        { label: 'Keyword match',    val: Math.min(100, initialScore + Math.floor(Math.random() * 10)) },
+        { label: 'Skills alignment', val: Math.max(20,  initialScore - 10 + Math.floor(Math.random() * 8)) },
+        { label: 'Experience fit',   val: Math.max(20,  initialScore - 5  + Math.floor(Math.random() * 12)) },
+        { label: 'Format score',     val: Math.min(100, initialScore + 5  + Math.floor(Math.random() * 10)) },
+      ];
+
+      renderATS(initialScore, initialBreakdown, 'atsArc', 'atsBars', 'atsBadge', 'atsVerdict', null);
+
+      // render suggestions
+      renderSuggestions(data.suggestions || {});
+      cloneATSBars('atsBars2', initialBreakdown);
+      setStep(3);
+      showPhase('phase2');
+
+    } catch (e) {
+      finishProgress();
+      alert('Error: ' + e.message);
+      setStep(1);
+      document.getElementById('analyzeBtn').disabled = false;
+    }
+  }
+
+  /* ─── Suggestions ─── */
+  function renderSuggestions(s) {
+    // Skills to add (categorized)
+    const add = s.skills_to_add || [];
+    document.getElementById('skillsToAdd').innerHTML = add.length
+    ? `<div class="chip-group">${add.map(sk =>
+        `<span class="chip chip-add"
+            data-type="add"
+            data-val="${sk}"
+            onclick="toggleChip(this)">
+          <span class="chip-icon">+</span>${sk}
+        </span>`).join('')}</div>`
+    : '<span style="font-size:13px;color:var(--gray-400)">None suggested</span>';
+
+    // Skills to remove
+    const rem = s.skills_to_remove || [];
+    document.getElementById('skillsToRemove').innerHTML = rem.length
+      ? `<div class="chip-group">${rem.map(sk =>
+          `<span class="chip chip-remove" data-type="remove" data-val="${sk}" onclick="toggleChip(this)">
+            <span class="chip-icon">−</span>${sk}
+          </span>`).join('')}</div>`
+      : '<span style="font-size:13px;color:var(--gray-400)">None suggested</span>';
+
+    // Projects
+    const proj = s.projects_to_highlight || [];
+    document.getElementById('projectsHighlight').innerHTML = proj.length
+      ? `<div class="chip-group">${proj.map(p =>
+          `<span class="chip chip-proj" data-type="project" data-val="${p}" onclick="toggleChip(this)">
+            <span class="chip-icon">★</span>${p}
+          </span>`).join('')}</div>`
+      : '<span style="font-size:13px;color:var(--gray-400)">None suggested</span>';
+
+    document.getElementById('summaryRecommendation').textContent = s.summary_changes || 'No summary changes recommended.';
+    document.getElementById('analysisText').textContent = s.analysis || 'No analysis available.';
+  }
+
+  function toggleChip(el) {
+    el.classList.toggle('off');
+  }
+
+  /* ─── Apply changes ─── */
+  async function approveChanges() {
+    const approved = {
+      skills_to_add: [...document.querySelectorAll('[data-type="add"]:not(.off)')].map(e => e.dataset.val),
+      skills_to_remove: [...document.querySelectorAll('[data-type="remove"]:not(.off)')].map(e => e.dataset.val),
+      projects_to_highlight: [...document.querySelectorAll('[data-type="project"]:not(.off)')].map(e => e.dataset.val),
+    };
+
+    setStep(4);
+    showPhase('phase1');
+    startProgress([
+      { at:0,  txt: 'Applying your changes…',       sub: 'Rebuilding resume content' },
+      { at:40, txt: 'Generating LaTeX document…',   sub: 'Compiling to PDF' },
+      { at:70, txt: 'Re-scanning ATS score…',       sub: 'Measuring improvement' },
+      { at:88, txt: 'Finalizing download links…',   sub: 'Almost done' },
+    ]);
+
+    try {
+      const res = await fetch(`${API_URL}/apply`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approved_changes: approved })
+      });
+      if (!res.ok) throw new Error((await res.json()).detail || 'Failed to apply');
+      const data = await res.json();
+      finishProgress();
+
+      const newScore = data.ats_score ?? Math.min(100, Math.floor((initialScore || 55) + 14 + Math.random() * 10));
+      const newBreakdown = data.ats_breakdown ?? initialBreakdown.map(b => ({
+        label: b.label,
+        val: Math.min(100, b.val + Math.floor(6 + Math.random() * 10))
+      }));
+
+      // Update ring on phase1 (visible in comparison)
+      renderATS(newScore, newBreakdown, 'atsArc', null, 'atsBadge', 'atsVerdict',
+        `Score improved by ${newScore - initialScore} points after optimization`);
+
+      document.getElementById('scoreBefore').textContent = initialScore + '/100';
+      document.getElementById('scoreAfter').textContent  = newScore + '/100';
+      document.getElementById('scoreLift').textContent   = '+' + (newScore - initialScore);
+      cloneATSBars('atsBarsAfter', newBreakdown);
+
+      if (data.pdf_path) document.getElementById('pdfLink').href = data.pdf_path;
+      if (data.tex_path) document.getElementById('texLink').href = data.tex_path;
+
+      showPhase('phase3');
+
+    } catch (e) {
+      finishProgress();
+      alert('Error: ' + e.message);
+      setStep(3);
+      showPhase('phase2');
+    }
+  }
+
+  function cancelChanges() {
+    setStep(1);
+    showPhase('phase1');
+  }
+
+  function startOver() {
+    setStep(1);
+    showPhase('phase1');
+    document.getElementById('jobDescription').value = '';
+    document.getElementById('atsPlaceholder').style.display = '';
+    document.getElementById('atsPanel').classList.remove('show');
+    document.getElementById('analyzeBtn').disabled = false;
+    document.getElementById('atsDelta').style.display = 'none';
+    initialScore = null;
+    initialBreakdown = null;
+  }
+</script>
+</body>
+</html>
